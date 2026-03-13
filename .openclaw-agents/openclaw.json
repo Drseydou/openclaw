@@ -1,0 +1,131 @@
+{
+  // OpenClaw Multi-Agent Configuration — Dr Ahmed / Alchemyte Team
+  // Optimized for minimum token usage per session
+
+  "agents": {
+    "defaults": {
+      "workspace": "~/.openclaw/workspace-main",
+      "heartbeat": {
+        "every": "1h",
+        "target": "none",
+        "lightContext": true,
+        "suppressToolErrorWarnings": true
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Alchemyte",
+        "default": true,
+        "workspace": "~/.openclaw/workspace-main",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6",
+          "fallbacks": ["anthropic/claude-sonnet-4-6"]
+        },
+        "identity": {
+          "name": "Alchemyte",
+          "emoji": "⚗️"
+        },
+        "subagents": {
+          "allowAgents": ["dev", "assistant", "profbio", "sysadmin"]
+        },
+        "heartbeat": {
+          "every": "2h",
+          "target": "none",
+          "lightContext": true
+        }
+      },
+      {
+        "id": "dev",
+        "name": "DevAgent",
+        "workspace": "~/.openclaw/workspace-dev",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-6",
+          "fallbacks": ["anthropic/claude-haiku-4-5"]
+        },
+        "identity": {
+          "name": "DevAgent",
+          "emoji": "🛠️"
+        },
+        "subagents": {
+          "allowAgents": ["assistant"]
+        },
+        "heartbeat": {
+          "every": "4h",
+          "target": "none",
+          "lightContext": true
+        }
+      },
+      {
+        "id": "assistant",
+        "name": "Assistant",
+        "workspace": "~/.openclaw/workspace-assistant",
+        "model": "anthropic/claude-haiku-4-5",
+        "identity": {
+          "name": "Assistant",
+          "emoji": "✨"
+        },
+        "heartbeat": {
+          "every": "30m",
+          "target": "none",
+          "lightContext": true
+        }
+      },
+      {
+        "id": "profbio",
+        "name": "ProfBio",
+        "workspace": "~/.openclaw/workspace-profbio",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-6",
+          "fallbacks": ["anthropic/claude-haiku-4-5"]
+        },
+        "identity": {
+          "name": "ProfBio",
+          "emoji": "🧬"
+        },
+        "subagents": {
+          "allowAgents": ["dev", "assistant"]
+        },
+        "heartbeat": {
+          "every": "6h",
+          "target": "none",
+          "lightContext": true
+        }
+      },
+      {
+        "id": "sysadmin",
+        "name": "SysAdmin",
+        "workspace": "~/.openclaw/workspace-sysadmin",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-6",
+          "fallbacks": ["anthropic/claude-haiku-4-5"]
+        },
+        "identity": {
+          "name": "SysAdmin",
+          "emoji": "🖥️"
+        },
+        "subagents": {
+          "allowAgents": ["dev", "assistant"]
+        },
+        "heartbeat": {
+          "every": "1h",
+          "target": "none",
+          "lightContext": true
+        }
+      }
+    ]
+  },
+
+  // Cron jobs — per-agent scheduled tasks
+  "cron": {
+    "enabled": true,
+    "store": "~/.openclaw/cron-jobs",
+    "maxConcurrentRuns": 2,
+    "sessionRetention": "12h",
+    "failureAlert": {
+      "enabled": true,
+      "after": 3,
+      "cooldownMs": 3600000
+    }
+  }
+}
